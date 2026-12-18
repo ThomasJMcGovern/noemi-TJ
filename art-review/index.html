@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18372e"><link rel="icon" href="/favicon.svg">
+  <title>Where our paths met · Noemi & TJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="scene" id="scene" aria-label="A snowy Christmas scene outside NoHo Diner">
+    <img id="art" src="/art/noho-christmas-day.png" width="1536" height="1024" alt="NoHo Diner on a richly decorated Christmas street, with snow on its tile roof, warm windows, and a guitar and phone beside the entrance curb." fetchpriority="high">
+    <canvas id="snow" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
+    <button class="memory-marker" id="diner-marker" aria-label="Read the NoHo Diner memory"><span aria-hidden="true">✧</span><span>Our first song</span></button>
+  </main>
+  <header><a href="/art-review/" class="wordmark">noemi <i>&</i> tj<span>OUR FIRST CHRISTMAS</span></a><div class="header-buttons"><button id="motion" aria-pressed="false">Gentle motion</button><button id="open-story">Our story</button></div></header>
+  <footer><div><p class="eyebrow">NORTH HOLLYWOOD · JANUARY 2026</p><h1>Where our paths<br><em>found each other.</em></h1><p class="caption">A card trick. A curb. A song.</p></div><div class="visit"><button id="read-diner" class="cream-button">Remember this with me</button><label for="approach">Take a closer look</label><input id="approach" aria-label="Move closer to the diner" type="range" min="0" max="100" value="0"><p>Scroll or swipe gently to explore</p></div></footer>
+  <p id="image-error" class="image-error" hidden>The scene couldn’t load. You can still read every chapter of our story.</p>
+  <dialog id="story" aria-labelledby="story-title"><div class="story-shell"><aside><p class="eyebrow">OUR LITTLE ROAD</p><h2>A year<br><em>with you.</em></h2><nav id="chapter-nav" aria-label="Our story chapters"></nav></aside><section class="reading"><button class="close" id="close-story" aria-label="Close our story">×</button><p class="eyebrow" id="story-date"></p><h2 id="story-title"></h2><p class="subtitle" id="story-subtitle"></p><div id="story-main"></div><div id="discoveries"></div><div class="chapter-controls"><button id="previous">Previous memory</button><span id="chapter-count"></span><button id="next">Next memory</button></div></section></div></dialog>
+  <script type="module" src="/src/art-review.js"></script>
+</body>
+</html>

@@ -37,3 +37,15 @@ Vite and Three.js, with original procedural geometry and canvas textures. Static
 The prototype tests movement, mood, and one detailed memory stop. The surrounding shop names are scenery; only the diner and workshop have interactive memories. The imagery is a stylized first pass. Photographic references, richer production assets, and the remaining relationship chapters can be incorporated after reviewing the experience.
 
 A current browser with WebGL 2 is needed for the village. If 3D initialization fails, chapter buttons still open the written memories. Private story material and original message screenshots are not part of this prototype.
+
+## Cinematic artwork and complete story review
+
+Visit `/art-review/` for the new diner artwork, a bounded camera study, its interactive memory, and a reader containing all 13 chapters. The **Our story** button begins the complete narrative; **Remember this with me** opens the diner. Each chapter contains optional discoveries. The supplied music link is withheld from the interface until its content and embed support are reviewed.
+
+The first scene is the visual approval checkpoint from the agreed plan. The remaining street artwork and continuous journey are deliberately not represented as finished. The earlier movement prototype remains at `/` for comparison.
+
+- `src/journey.js` contains the public chapter manifest, editorial copy, discoveries, and artwork status.
+- `src/art-review.js` renders the scenic review and accessible story reader.
+- `public/art/noho-christmas-day.png` is original generated concept artwork, not a photograph of an actual snowy diner.
+
+Run `npm test` to check chapter completeness, stable IDs, date uncertainty, and suppression of unreviewed media. The private letter is absent from all public data and is not enabled. Its protected backend and access setup belong to a later implementation stage; a cosmetic password form is not an acceptable substitute.
