@@ -23,8 +23,8 @@ test('unreviewed external music is excluded from displayed discoveries', () => {
   assert.ok(chapter.discoveries.some(d => d.requiresReview));
   assert.ok(publicDiscoveries(chapter).every(d => !d.sourceUrl));
 });
-test('only the first artwork exists before the visual checkpoint', () => {
-  assert.deepEqual(Object.keys(sceneArtwork), ['noho-diner']);
-  assert.equal(sceneArtwork['noho-diner'].status, 'awaiting-visual-review');
+test('four street artworks support the complete journey', () => {
+  assert.equal(Object.keys(sceneArtwork).length, 4);
+  assert.equal(sceneArtwork['noho-diner'].status, 'interactive');
   for (const c of chapters) { assert.ok(c.main.length); assert.ok(c.dateLabel); assert.ok(c.scene); }
 });

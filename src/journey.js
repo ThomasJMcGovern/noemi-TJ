@@ -177,5 +177,8 @@ export const chapters = [
 export const chapterById = new Map(chapters.map(chapter => [chapter.id, chapter]));
 export function publicDiscoveries(chapter) { return chapter.discoveries.filter(discovery => !discovery.requiresReview); }
 export const sceneArtwork = {
-  'noho-diner': { src: '/art/noho-christmas-day.png', width: 1536, height: 1024, status: 'awaiting-visual-review', focalPoint: { x: .38, y: .58 } },
+  'noho-diner': { src: '/art/noho-christmas-day.png', width: 1536, height: 1024, status: 'interactive', focalPoint: { x: .38, y: .58 } },
+  'afternoon': { src: '/art/afternoon.png', width: 1536, height: 1024, status: 'interactive' },
+  'twilight': { src: '/art/twilight.png', width: 1536, height: 1024, status: 'interactive' },
+  'workshop': { src: '/art/workshop-night.png', width: 1536, height: 1024, status: 'interactive' },
 };

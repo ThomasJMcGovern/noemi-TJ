@@ -1,51 +1,44 @@
-# Noemi & TJ — A little road back to us
+# Noemi & TJ — A little road to us
 
-An interactive Christmas village prototype. Scroll or swipe along a red-brick road from winter daylight to nightfall, pause at NoHo Diner, and discover a letter at the workshop.
+An interactive Christmas walk through 13 chapters of TJ and Noemi’s relationship. Both `/` and `/art-review/` open the same complete route.
 
-## Run locally
+## Run
 
-Requires Node.js 20.19+ or 22.12+.
+Node.js 20.19+ or 22.12+ is required.
 
 ```sh
 npm ci
-npm run dev -- --host 0.0.0.0 --port 3000 --strictPort
-```
-
-```sh
+npm run dev -- --host 0.0.0.0
+npm test
 npm run build
-npm run preview -- --host 0.0.0.0 --port 3000 --strictPort
 ```
 
-## Controls
+## Explore
 
-- Scroll or drag/swipe upward to move forward; reverse to walk back.
-- Use the three chapter markers or arrow buttons to move between stops.
-- Click the diner marker to read the introduction and the singing-on-the-curb memory. The phone detail reveals a small surprise.
-- Click the workshop marker to read the sample letter.
-- Escape closes a memory. Arrow keys, Page Up/Down, Home, and End navigate when a control is not focused.
-- Gentle mode removes travel smoothing and stops snow animation. It defaults on when the device requests reduced motion.
-- Sound is optional, begins only after a click, and uses original synthesized wind and bells.
+- Scroll or swipe up/down to move along the road.
+- **Start walking / Keep walking** travels to the next stop and pauses. **Pause here** stops movement. **Back** returns to the previous stop.
+- Arrow keys and Page Up/Down move between stops when a control is not focused. The route slider is keyboard accessible.
+- Click the landmark in the scenery, a keepsake beneath it, or **Open this memory** to read. Optional details include the guitar, Anakin screensaver, first texts, birthday memories, adventures, and little everyday moments.
+- **Our village** lets you revisit any of the 13 stops. Opened memories and position are saved on this browser, with a restart option on the map.
+- At the workshop, **Open your gift** reveals the Christmas letter.
+- **Less motion** disables camera travel and snow while preserving navigation and all content. It follows the system reduced-motion preference on first load.
+- Escape closes dialogs. Dialogs pause travel.
 
-## Implementation
+## Rendering and content
 
-Vite and Three.js, with original procedural geometry and canvas textures. Static scenery is merged by material, with a capped pixel ratio and a reduced rendering resolution on slower devices. There are no external 3D assets, video downloads, tracking, or backend services. Google Fonts supplies Cormorant Garamond and DM Sans; local serif/sans fallbacks remain available.
+Vite and Three.js render four original illustrated photographic scenes, progressing from daylight through afternoon and twilight to night. An authored depth surface gives the foreground and distant architecture different apparent movement as the camera advances. Snow and subtle pointer parallax add depth. Streets dissolve at their joins. This is an image-based 2.5D journey, not a freely navigable 3D environment or a continuous filmed street. The generated scenery is a Christmas reimagining, not documentary photography.
 
-- `src/main.js`: scene, route, lighting, controls, memory text, audio.
-- `src/style.css`: interface, mobile layout, dialogs.
-- `index.html`: accessible interface and chapter structure.
+- `src/journey.js`: 13 public chapters and optional discoveries, based on TJ’s interview.
+- `src/walk-route.js`: route, landmarks, street transitions, and depth surface.
+- `src/street-renderer.js`: WebGL scenery and landmark projection.
+- `src/art-review.js`: travel controls, map, reader, local progress, and snow.
+- `public/art/`: four generated street scenes.
+- `src/main.js` and `src/style.css`: retained original procedural study, no longer used by the entry pages.
 
-The prototype tests movement, mood, and one detailed memory stop. The surrounding shop names are scenery; only the diner and workshop have interactive memories. The imagery is a stylized first pass. Photographic references, richer production assets, and the remaining relationship chapters can be incorporated after reviewing the experience.
+If WebGL is unavailable, the illustrated background, scene changes, route controls, and story reader remain available. No soundtrack autoplays. The supplied music link remains withheld until reviewed. Additional November and December memories can be added to the content manifest. Uncertain dates retain broad labels.
 
-A current browser with WebGL 2 is needed for the village. If 3D initialization fails, chapter buttons still open the written memories. Private story material and original message screenshots are not part of this prototype.
+Private story material is excluded from all public assets and source. A protected private chapter is not enabled; it needs real server-side access control. No original message screenshots or residential addresses are bundled.
 
-## Cinematic artwork and complete story review
+## Verification
 
-Visit `/art-review/` for the new diner artwork, a bounded camera study, its interactive memory, and a reader containing all 13 chapters. The **Our story** button begins the complete narrative; **Remember this with me** opens the diner. Each chapter contains optional discoveries. The supplied music link is withheld from the interface until its content and embed support are reviewed.
-
-The first scene is the visual approval checkpoint from the agreed plan. The remaining street artwork and continuous journey are deliberately not represented as finished. The earlier movement prototype remains at `/` for comparison.
-
-- `src/journey.js` contains the public chapter manifest, editorial copy, discoveries, and artwork status.
-- `src/art-review.js` renders the scenic review and accessible story reader.
-- `public/art/noho-christmas-day.png` is original generated concept artwork, not a photograph of an actual snowy diner.
-
-Run `npm test` to check chapter completeness, stable IDs, date uncertainty, and suppression of unreviewed media. The private letter is absent from all public data and is not enabled. Its protected backend and access setup belong to a later implementation stage; a cosmetic password form is not an acceptable substitute.
+The automated tests cover chapter completeness, uncertain dates, exclusion of unreviewed media, all forward/backward route stops, street transition boundaries, asset presence, and valid depth/landmark data. Production build passes. Fresh visual/browser QA is unverified because the managed preview relay is unavailable in the current workspace.
