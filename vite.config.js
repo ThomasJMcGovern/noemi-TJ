@@ -7,6 +7,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         artReview: resolve(import.meta.dirname, 'art-review/index.html'),
+        wrapped: resolve(import.meta.dirname, 'wrapped/index.html'),
       },
     },
   },

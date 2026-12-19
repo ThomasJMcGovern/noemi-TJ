@@ -42,3 +42,17 @@ Private story material is excluded from all public assets and source. A protecte
 ## Verification
 
 The automated tests cover chapter completeness, uncertain dates, exclusion of unreviewed media, all forward/backward route stops, street transition boundaries, asset presence, and valid depth/landmark data. Production build passes. Fresh visual/browser QA is unverified because the managed preview relay is unavailable in the current workspace.
+
+## Wrapped samples
+
+`/wrapped/` is a new, separate three-chapter sample inspired by the Christmas fantasy and glittery Y2K references:
+
+1. **Opening:** unwrap a gold-ribbon gift against an original snowy candy-cane village, then enter the story.
+2. **Anakin reveal:** tap a holographic phone to reveal the Anakin screensaver, with an optional longer memory.
+3. **First kiss:** light three pink LED hearts in order, revealing the January 24 date and first-kiss story. Replay resets all discoveries.
+
+Chapter navigation supports the top progress segments, desktop chapter index, back button, horizontal swipe, and left/right keyboard arrows when a control is not focused. All reveals have regular button alternatives. Optional original sound effects start only after enabling sound. Decorative motion can be paused and respects reduced-motion preferences. No timed auto-advance interrupts reading. Memory dialogs support Escape and return focus to their trigger.
+
+The three samples have their own lightweight JavaScript/CSS entry and load none of the older Three.js scene code. Illustrations total approximately 753 KB in WebP. Artwork credit and the official Anakin source are in `public/wrapped/credits.txt`; the phone recreates the screensaver memory and is not the original screenshot. The private chapter is not included.
+
+Tests additionally check ordered reveals, duplicate-click handling, bounded chapter navigation, progress retention across revisits, complete replay reset, and bundled sample assets.
