@@ -1,55 +1,82 @@
 'use client';
 
-import { useEffect, useReducer, useRef, useState, type CSSProperties } from 'react';
-import Image from 'next/image';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Check, Heart, LockKeyhole, MoreHorizontal, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { Pause, Play, Volume2, VolumeX, MoreHorizontal, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuItem } from '@/components/ui/dropdown-menu';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { initialState, transition, chapterProgress, kissLines, type WrappedAction } from '@/lib/wrapped-state';
-import { memories } from '@/lib/memories';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuCheckboxItem, DropdownMenuSeparator, DropdownMenuItem, DropdownMenuLabel } from '@/components/ui/dropdown-menu';
 import { ChristmasSticker } from '@/components/christmas-sticker';
+import { WrappedScenes } from '@/components/wrapped-scenes';
+import { beats, chapters, initialState, transition, chapterProgress, shouldTick } from '@/lib/wrapped-state';
+import { memories } from '@/lib/memories';
 
-const chapterIds = ['opening', 'anakin', 'kiss'];
-const chapterLabels = ['For you', 'The screensaver', 'Our first kiss'];
-
-function MemorySheet({name, onOpenChange}: {name: keyof typeof memories; onOpenChange: (open: boolean) => void}) {
-  const memory = memories[name];
-  return <Sheet onOpenChange={onOpenChange}><SheetTrigger asChild><Button variant="ghost" className="read-memory">Read the memory</Button></SheetTrigger><SheetContent className="memory-sheet" side="right"><SheetHeader><SheetDescription>{memory.date}</SheetDescription><SheetTitle>{memory.title}</SheetTitle></SheetHeader><div className="memory-prose">{memory.paragraphs.map(p=><p key={p}>{p}</p>)}<div className="memory-signoff"><p className="signoff">Love, TJ</p><ChristmasSticker kind="cocoa" /></div></div></SheetContent></Sheet>;
-}
-
-function HeartArtwork({count, onLight}: {count: number; onLight: (index: number) => void}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [points,setPoints]=useState<CSSProperties[]>([]);
-  useEffect(()=>{ const node=ref.current; if(!node)return; const update=()=>{const {width,height}=node.getBoundingClientRect();const scale=Math.max(width/1024,height/1536),w=1024*scale,h=1536*scale;setPoints([.306,.434,.561].map(y=>({left:(width-w)/2+w*.704,top:(height-h)/2+h*y,width:Math.max(44,w*.133),height:Math.max(44,w*.12)})));};const observer=new ResizeObserver(update);observer.observe(node);update();return()=>observer.disconnect();},[]);
-  return <div className="kiss-art" ref={ref}><Image src="/wrapped/heart-road.webp" alt="Pink heart-shaped traffic lights above a California road at dusk" fill sizes="(max-width: 700px) 100vw, 55vw" priority /><div className="heart-wash"/><svg width="0" height="0" aria-hidden="true"><defs><pattern id="heart-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.8" fill="#ffe2f3"/></pattern></defs></svg>{[0,1,2].map(index=><button key={index} style={points[index]} className={`signal-heart ${index<count?'is-lit':''}`} disabled={index!==count} onClick={()=>onLight(index)} aria-label={index<count?`Heart ${index+1} is glowing`:`Light heart ${index+1}`}><svg viewBox="0 0 100 90" aria-hidden="true"><path className="heart-fill" d="M50 86C38 74 4 51 4 27 4 3 35-6 50 15 65-6 96 3 96 27 96 51 62 74 50 86Z"/><path className="heart-dots" fill="url(#heart-dots)" d="M50 86C38 74 4 51 4 27 4 3 35-6 50 15 65-6 96 3 96 27 96 51 62 74 50 86Z"/></svg></button>)}</div>;
+function MemorySheet({name,onOpenChange}: {name: keyof typeof memories;onOpenChange:(open:boolean)=>void}) {
+  const memory=memories[name];
+  return <Sheet onOpenChange={onOpenChange}><SheetTrigger asChild><Button variant="ghost" className="memory-trigger">Read the memory</Button></SheetTrigger><SheetContent className="memory-sheet"><SheetHeader><SheetDescription>{memory.date}</SheetDescription><SheetTitle>{memory.title}</SheetTitle></SheetHeader><div className="memory-prose">{memory.paragraphs.map(p=><p key={p}>{p}</p>)}<div className="memory-signoff"><p className="signoff">Love, TJ</p><ChristmasSticker kind="cocoa"/></div></div></SheetContent></Sheet>;
 }
 
 export function WrappedExperience() {
   const [state,dispatch]=useReducer(transition,undefined,initialState);
-  const [quiet,setQuiet]=useState(false),[sound,setSound]=useState(false),[sheetOpen,setSheetOpen]=useState(false),[status,setStatus]=useState('');
-  const audio=useRef<AudioContext|null>(null),touch=useRef<{x:number;y:number}|null>(null);
-  const actionRef=useRef<HTMLButtonElement>(null);
-  useEffect(()=>{setQuiet(window.matchMedia('(prefers-reduced-motion: reduce)').matches);const param=new URLSearchParams(location.search).get('chapter');const index=chapterIds.indexOf(param??'');if(index>=0)dispatch({type:'NAVIGATE',chapter:index});return()=>{void audio.current?.close();};},[]);
-  useEffect(()=>{const handler=(e:KeyboardEvent)=>{const target=e.target as HTMLElement;if(sheetOpen||target.closest('button,a,input,[role="menu"],[role="tablist"]'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();dispatch({type:'NAVIGATE',chapter:state.chapter+(e.key==='ArrowRight'?1:-1)});}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler);},[state.chapter,sheetOpen]);
-  function chime(notes: number[]) {if(!sound||!audio.current)return;const context=audio.current;notes.forEach((frequency,index)=>{const o=context.createOscillator(),g=context.createGain(),t=context.currentTime+index*.1;o.type='sine';o.frequency.value=frequency;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g);g.connect(context.destination);o.start(t);o.stop(t+.85);o.onended=()=>{o.disconnect();g.disconnect();};});}
-  async function toggleSound() {try{if(!audio.current){const Audio=window.AudioContext||(window as unknown as {webkitAudioContext: typeof AudioContext}).webkitAudioContext;if(!Audio)throw new Error();audio.current=new Audio();}await audio.current.resume();setSound(!sound);}catch{setStatus('Sound is unavailable in this browser. All the memories still work.');}}
-  function act(action: WrappedAction) {dispatch(action);if(action.type==='UNWRAP'){chime([523.25,659.25]);setStatus('A year I’m glad I spent with you.');}if(action.type==='REVEAL'){chime([587.33,739.99]);setStatus('Anakin Skywalker. I figured I had a chance.');}if(action.type==='LIGHT'){chime([392+action.index*98]);setStatus(`${kissLines[action.index]}${action.index===2?' January 24, 2026. Our first kiss.':''}`);}}
-  function mainAction() {if(state.chapter===0){if(state.unwrapped)dispatch({type:'NAVIGATE',chapter:1});else act({type:'UNWRAP'});}else if(state.chapter===1){if(state.revealed)dispatch({type:'NAVIGATE',chapter:2});else act({type:'REVEAL'});}else if(state.hearts<3)act({type:'LIGHT',index:state.hearts});else{dispatch({type:'RESTART'});setStatus('Back to the beginning.');}}
-  const actionLabel=state.chapter===0?(state.unwrapped?'See the first memory':'Open your gift'):state.chapter===1?(state.revealed?'Our first kiss':'Reveal the screensaver'):state.hearts<3?`Light heart ${state.hearts+1}`:'Replay our memories';
-  const stepLabel=state.chapter===0?'A Christmas gift':state.chapter===1?'January 22, 2026':'January 24, 2026';
-  return <TooltipProvider><div className={`experience ${quiet?'reduced-motion':''}`}>
-    <header className="site-header"><Link href="/" className="brand">noemi <span>+</span> tj</Link><span className="header-dedication">Our first year. For you.</span><div className="header-actions"><Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" onClick={toggleSound} aria-pressed={sound} aria-label={sound?'Turn sound off':'Turn sound on'}>{sound?<Volume2/>:<VolumeX/>}</Button></TooltipTrigger><TooltipContent>{sound?'Sound on':'Sound off'}</TooltipContent></Tooltip><DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Story options"><MoreHorizontal/></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuCheckboxItem checked={quiet} onCheckedChange={setQuiet}>Reduce motion</DropdownMenuCheckboxItem><DropdownMenuSeparator/><DropdownMenuItem onSelect={()=>dispatch({type:'RESTART'})}><RotateCcw/>Start over</DropdownMenuItem><DropdownMenuItem asChild><Link href="/art-review/">Read our whole story</Link></DropdownMenuItem></DropdownMenuContent></DropdownMenu></div></header>
-    <main className="story-shell"><Tabs value={chapterIds[state.chapter]} onValueChange={value=>dispatch({type:'NAVIGATE',chapter:chapterIds.indexOf(value)})} className="story-tabs"><div className="chapter-toolbar"><TabsList className="chapter-tabs" aria-label="Our three memories">{chapterIds.map((id,index)=><TabsTrigger key={id} value={id}>{chapterProgress(state,index)===1&&<Check className="chapter-check" aria-label="Opened"/>}{chapterLabels[index]}</TabsTrigger>)}</TabsList><span className="chapter-count">{state.chapter+1} of 3</span></div>
-    <div className="story-frame" data-chapter={chapterIds[state.chapter]} onTouchStart={e=>{if((e.target as HTMLElement).closest('button,a'))return;touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY};}} onTouchEnd={e=>{if(!touch.current)return;const dx=e.changedTouches[0].clientX-touch.current.x,dy=e.changedTouches[0].clientY-touch.current.y;touch.current=null;if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.5)dispatch({type:'NAVIGATE',chapter:state.chapter+(dx<0?1:-1)});}}>
-      <TabsContent value="opening" className="chapter-panel"><section className={`opening-scene ${state.unwrapped?'is-open':''}`} aria-labelledby="opening-title"><div className="opening-art"><Image src="/wrapped/north-pole.webp" alt="A red-nosed reindeer beside a North Pole sign, with a warmly lit village among snowy evergreens" fill sizes="(max-width:700px) 100vw, 510px" preload/></div><div className="opening-gradient"/><ChristmasSticker kind="stamp" className="opening-stamp"/><div className="scene-copy opening-copy"><p className="eyebrow">CHRISTMAS 2026</p><h1 id="opening-title">{state.unwrapped?<>Our year.<br/><span>Your gift.</span></>:<>Hey,<br/><span>Noemi.</span></>}</h1><p className="scene-description">{state.unwrapped?'I’m really glad I spent this year with you. Here are a few moments I keep coming back to.':'I made you a little something to remember our beginning.'}</p><p className="personal-signature">Love, TJ</p></div><span className="scene-footnote">Made for you, one memory at a time.</span></section></TabsContent>
-      <TabsContent value="anakin" className="chapter-panel"><section className={`anakin-scene ${state.revealed?'is-revealed':''}`} aria-labelledby="anakin-title"><div className="scene-copy anakin-copy"><p className="eyebrow">OUTSIDE NOHO DINER</p><h1 id="anakin-title">{state.revealed?<>You already<br/>had a <span>type.</span></>:<>I saw your<br/><span>screensaver.</span></>}</h1><p className="scene-description">{state.revealed?'People told me I looked like Anakin. I figured I had a chance.':'We were practicing “Losing My Religion.” Then I noticed your phone.'}</p>{state.revealed&&<MemorySheet name="anakin" onOpenChange={setSheetOpen}/>}</div><div className="phone-area"><ChristmasSticker kind="candy-canes" className="phone-sticker"/><button className="phone-card" disabled={state.revealed} onClick={()=>{if(!state.revealed)act({type:'REVEAL'});}} aria-label={state.revealed?'Anakin Skywalker screensaver revealed':'Reveal her screensaver'} aria-expanded={state.revealed}><span className="phone-camera"/><span className="phone-photo"><Image src="/wrapped/anakin.webp" alt={state.revealed?'Anakin Skywalker':''} fill sizes="280px"/><span className="phone-photo-shade"/><span className="phone-name">ANAKIN<br/><small>SKYWALKER</small></span></span><span className="phone-locked" aria-hidden={state.revealed}><LockKeyhole/><span>Her screensaver.</span><small>Tap to reveal</small></span><span className="phone-home"/></button><p className="phone-caption">{state.revealed?'A very encouraging discovery.':'One small detail I definitely noticed.'}</p></div></section></TabsContent>
-      <TabsContent value="kiss" className="chapter-panel"><section className={`kiss-scene ${state.hearts===3?'is-complete':''}`} aria-labelledby="kiss-title"><HeartArtwork count={state.hearts} onLight={index=>act({type:'LIGHT',index})}/><div className="kiss-gradient"/><div className="scene-copy kiss-copy"><p className="eyebrow">NINE DAYS AFTER WE MET</p><h1 id="kiss-title">{state.hearts===3?<>January <span>24.</span></>:<>One quiet<br/><span>second.</span></>}</h1><div className="kiss-story" aria-live="polite">{state.hearts===0?<p>Tap the hearts.<br/>You know what happens next.</p>:kissLines.slice(0,state.hearts).map((line,index)=><p className={index===state.hearts-1?'current-line':''} key={line}>{line}</p>)}</div>{state.hearts===3&&<><p className="kiss-ending">From then, it felt electric.</p><MemorySheet name="kiss" onOpenChange={setSheetOpen}/></>}</div><ChristmasSticker kind="hearts" className="kiss-sticker"/><div className="heart-counter" aria-label={`${state.hearts} of 3 hearts lit`}>{[0,1,2].map(i=><Heart key={i} aria-hidden="true" fill={i<state.hearts?'currentColor':'none'} className={i<state.hearts?'lit':''}/>)}</div></section></TabsContent>
-    </div>
-    <footer className="story-controls"><Button variant="ghost" className="back-button" disabled={state.chapter===0} onClick={()=>dispatch({type:'NAVIGATE',chapter:state.chapter-1})}>Back</Button><span className="step-date">{stepLabel}</span><Button className="main-action" ref={actionRef} onClick={mainAction}>{actionLabel}</Button></footer>
-    </Tabs></main><footer className="site-footer"><span>Noemi + TJ / 2026</span><Link href="/art-review/">Read our whole story</Link></footer><p className="sr-only" role="status">{status}</p>
-  </div></TooltipProvider>;
+  const [quiet,setQuiet]=useState(false),[sound,setSound]=useState(false),[hidden,setHidden]=useState(false),[sheetOpen,setSheetOpen]=useState(false),[menuOpen,setMenuOpen]=useState(false),[audioMessage,setAudioMessage]=useState('');
+  const audio=useRef<AudioContext|null>(null), touch=useRef<{x:number;y:number}|null>(null),swiped=useRef(false);
+  const stage=useRef<HTMLDivElement>(null), previousBeat=useRef(0), sounds=useRef<OscillatorNode[]>([]);
+  const beat=beats[state.beatIndex], overlayOpen=sheetOpen||menuOpen;
+  const playing=shouldTick(state,hidden,overlayOpen);
+  function silence(){ sounds.current.forEach(o=>{try{o.stop();}catch{}});sounds.current=[]; }
+  useEffect(()=>{
+    const media=window.matchMedia('(prefers-reduced-motion: reduce)');setQuiet(media.matches);
+    const onMedia=()=>setQuiet(media.matches);media.addEventListener('change',onMedia);
+    const onVisibility=()=>setHidden(document.hidden);onVisibility();document.addEventListener('visibilitychange',onVisibility);
+    const chapter=chapters.find(c=>c.id===new URLSearchParams(location.search).get('chapter'));
+    if(chapter)dispatch({type:'SEEK',index:chapter.start});
+    return()=>{media.removeEventListener('change',onMedia);document.removeEventListener('visibilitychange',onVisibility);silence();void audio.current?.close();};
+  },[]);
+  useEffect(()=>{
+    if(!playing)return;
+    let frame=0,last=performance.now();
+    function advance(now:number){const delta=now-last;last=now;dispatch({type:'TICK',deltaMs:Math.min(delta,250)});frame=requestAnimationFrame(advance);}
+    frame=requestAnimationFrame(advance);return()=>cancelAnimationFrame(frame);
+  },[playing]);
+  useEffect(()=>{
+    if(!playing||!sound){silence();return;}
+    if(previousBeat.current===state.beatIndex)return;
+    previousBeat.current=state.beatIndex;
+    const context=audio.current;
+    if(!context||context.state!=='running')return;
+    const oscillator=context.createOscillator(),gain=context.createGain(),now=context.currentTime;
+    oscillator.frequency.value=[523.25,659.25,783.99][chapters.findIndex(c=>c.id===beat.chapter)];
+    gain.gain.setValueAtTime(.025,now);gain.gain.exponentialRampToValueAtTime(.001,now+.4);
+    oscillator.connect(gain);gain.connect(context.destination);oscillator.start();oscillator.stop(now+.45);sounds.current.push(oscillator);
+    oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();sounds.current=sounds.current.filter(o=>o!==oscillator);};
+  },[state.beatIndex,playing,sound,beat.chapter]);
+  function toggle(){dispatch({type:state.status==='playing'?'PAUSE':'PLAY'});}
+  function navigate(index:number){silence();dispatch({type:'SEEK',index});}
+  useEffect(()=>{
+    function key(e:KeyboardEvent){if(overlayOpen||(e.target as HTMLElement).closest('input,textarea,select,[role="menu"]'))return;
+      if(e.key==='ArrowRight'){e.preventDefault();navigate(state.beatIndex+1);}else if(e.key==='ArrowLeft'){e.preventDefault();navigate(state.beatIndex-1);}else if(e.code==='Space'&&!(e.target as HTMLElement).closest('button,a')){e.preventDefault();dispatch({type:state.status==='playing'?'PAUSE':'PLAY'});}}
+    window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
+  },[overlayOpen,state.beatIndex,state.status]);
+  async function toggleSound(){if(sound){setSound(false);silence();return;}try{if(!audio.current){const Audio=window.AudioContext||(window as unknown as {webkitAudioContext:typeof AudioContext}).webkitAudioContext;audio.current=new Audio();}await audio.current.resume();setSound(true);}catch{setAudioMessage('Sound is unavailable. You can still enjoy the whole story.');}}
+  const ended=state.status==='ended',idle=state.status==='idle';
+  return <main className={`wrapped-experience ${quiet?'reduced-motion':''}`}>
+    <div className="wrapped-player" ref={stage} tabIndex={0} aria-label="Noemi and TJ Christmas Wrapped story player" data-beat={beat.id} data-playback={state.status}
+      onTouchStart={e=>{swiped.current=false;if((e.target as HTMLElement).closest('button,a'))return;touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY};}}
+      onTouchEnd={e=>{if(!touch.current)return;const dx=e.changedTouches[0].clientX-touch.current.x,dy=e.changedTouches[0].clientY-touch.current.y;touch.current=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){swiped.current=true;if(!idle&&!ended)navigate(state.beatIndex+(dx<0?1:-1));}}}
+      onClick={e=>{if(swiped.current){swiped.current=false;return;}if(idle||ended||overlayOpen||(e.target as HTMLElement).closest('button,a,[role="menu"]'))return;const rect=stage.current!.getBoundingClientRect();navigate(state.beatIndex+(e.clientX-rect.left<rect.width*.35?-1:1));}}>
+      <WrappedScenes state={state} quiet={quiet}/>
+      <header className="player-header"><nav className="story-progress" aria-label="Story chapters">{chapters.map(ch=><button key={ch.id} aria-label={`Go to ${ch.label}`} aria-current={beat.chapter===ch.id?'step':undefined} onClick={()=>navigate(ch.start)}><span className="progress-track"><span style={{transform:`scaleX(${chapterProgress(state,ch.id)})`}}/></span></button>)}</nav>
+        <div className="player-toolbar"><Link href="/" className="player-brand" aria-label="Noemi and TJ home">noemi <span>+</span> tj<small>CHRISTMAS WRAPPED</small></Link><div className="player-tools">
+          {!idle&&<Button variant="ghost" size="icon" onClick={toggle} aria-label={ended?'Replay story':state.status==='playing'?'Pause story':'Resume story'}>{playing?<Pause/>:<Play/>}</Button>}
+          <Button variant="ghost" size="icon" onClick={toggleSound} aria-label={sound?'Turn sound off':'Turn sound on'} aria-pressed={sound}>{sound?<Volume2/>:<VolumeX/>}</Button>
+          <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Story options"><MoreHorizontal/></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuLabel>Our three chapters</DropdownMenuLabel>{chapters.map(ch=><DropdownMenuItem key={ch.id} onSelect={()=>navigate(ch.start)}>{ch.label}</DropdownMenuItem>)}<DropdownMenuSeparator/><DropdownMenuCheckboxItem checked={quiet} onCheckedChange={setQuiet}>Reduce motion</DropdownMenuCheckboxItem><DropdownMenuItem onSelect={()=>dispatch({type:'REPLAY'})}><RotateCcw/>Replay from the start</DropdownMenuItem><DropdownMenuItem asChild><Link href="/art-review/">Read our whole story</Link></DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+        </div></div>
+      </header>
+      {idle?<div className="player-start"><Button className="start-button" onClick={()=>dispatch({type:'PLAY'})}><Play fill="currentColor"/>Play our Wrapped</Button><p>Made for you. Love, TJ.</p></div>:<footer className="player-footer">
+        {ended?<div className="player-end"><Button className="replay-button" onClick={()=>dispatch({type:'REPLAY'})}><RotateCcw/>Replay</Button><Link href="/art-review/">Read our story</Link></div>:<div className="transport"><Button variant="ghost" size="icon" disabled={state.beatIndex===0} aria-label="Previous moment" onClick={()=>navigate(state.beatIndex-1)}><SkipBack/></Button><span>{chapters.find(c=>c.id===beat.chapter)?.label}</span><Button variant="ghost" size="icon" disabled={state.beatIndex===beats.length-1} aria-label="Next moment" onClick={()=>navigate(state.beatIndex+1)}><SkipForward/></Button></div>}
+        {(beat.id==='card'||beat.id==='payoff')&&<MemorySheet name={beat.chapter==='anakin'?'anakin':'kiss'} onOpenChange={setSheetOpen}/>}
+      </footer>}
+      <p className="sr-only" role="status">{beat.announcement}</p>
+    </div><p className="desktop-dedication">NOEMI + TJ <span>•</span> THE CHRISTMAS EDITION</p><p className="sr-only" role="status">{audioMessage}</p>
+  </main>;
 }

@@ -1,10 +1,10 @@
-# Noemi + TJ — Our year
+# Noemi + TJ — Christmas Wrapped
 
-A relationship gift built with **Next.js 16 App Router, React 19, TypeScript, Bun, Tailwind CSS 4, and shadcn/ui (Radix)**.
+A 54-second relationship story built with **Next.js 16, React, TypeScript, Bun, Tailwind CSS 4, and shadcn/ui (Radix)**. The three chapters contain nine automatically advancing beats: a year intro and North Pole dedication, the Anakin screensaver discovery, and the first kiss.
 
 ## Development
 
-Use Bun 1.5.0 (pinned in `packageManager`).
+Use Bun 1.5.0, pinned in `packageManager`.
 
 ```sh
 bun install --frozen-lockfile
@@ -14,37 +14,31 @@ bun run typecheck
 bun run build
 ```
 
-The production build statically exports to `out/`. Deploy that directory to a static host. This project does not use `next start`; there is no application server or database to run.
+The production build statically exports to `out/`. No application server, database, Spotify connection, or user login is required by the app itself. Hosting retains the existing private Site audience.
 
-## Routes
+## Experience
 
-- `/` and `/wrapped/`: the redesigned three-chapter preview.
-- `/art-review/`: the complete written relationship story and optional memories.
+`/` and `/wrapped/` show the portrait story player; `/art-review/` retains the complete written relationship story. `?chapter=opening`, `?chapter=anakin`, and `?chapter=kiss` open the corresponding chapter paused.
 
-## Samples
+Play starts the sequence with sound off. Pause/resume, previous/next controls, tapping the left/right sides, horizontal swipe, and keyboard arrows control the story. Space toggles playback when focus is outside an interactive control. The progress segments and options menu jump to chapters. Replay resets the entire timeline. The last frame remains visible after the 54 seconds finish.
 
-1. **For you:** a snowy North Pole opening and personal message, followed by the first memory.
-2. **The screensaver:** reveal Anakin on the phone and open the longer NoHo Diner memory.
-3. **Our first kiss:** light three hearts in order to reveal the January 24 memory, then replay.
+The story suspends while the document is hidden or a menu/memory drawer is open. Manual pause is preserved. Audio consists only of optional synthesized transition chimes. Reduced motion replaces the moving year field and transforms with static artwork; the same story remains available. A CSS year field remains visible if WebGL fails.
 
-Use the chapter tabs, Back, the main action, keyboard arrows outside controls, or horizontal swipe. Opened reveals are retained while revisiting chapters; Start over resets them. Sound effects are opt-in. Reduce motion is available in Story options and follows the system preference. shadcn Sheets provide focus trapping, Escape dismissal, accessible titles, and focus restoration for the longer memories.
+## Implementation and references
 
-The redesign uses one story frame, consistent navigation, restrained typography, and a North Pole scene adapted from the supplied reference. Four regenerated Christmas stickers appear as small stationery accents: a delivery stamp, candy canes, plaid hearts, and cocoa beside the memory sign-off. Decorative stickers do not receive clicks or screen-reader focus. Grain overlays, decorative side columns, sparkle canvas, and the animated gift box remain removed.
+- `components/wrapped-experience.tsx`: accessible player controls, suspension, shared animation clock, memory sheets, keyboard and touch input.
+- `components/wrapped-scenes.tsx`: nine DOM scenes driven by elapsed time, image failure fallbacks, and collectible-card reveal.
+- `components/year-rings.tsx`: isolated, dynamically loaded p5 renderer; no independent animation loop; pixel density capped at 2.
+- `lib/wrapped-state.ts`: typed beats, pure playback transitions, duration-weighted chapter progress, and suspension policy.
+- `lib/memories.ts` and `src/journey.js`: interview content. The full written story is unchanged.
+- `components/ui/`: installed shadcn components. `components.json` retains the Radix Nova configuration.
 
-## Structure
+The year-ring shader, card composition and pack timing, and counter easing adapt [Butter's Wrap Anything](https://github.com/Butter-Creatives/wrap-anything) 2026 references. Its MIT notice is bundled at `public/wrapped/BUTTER-LICENSE.txt`. The app uses semantic React text and controls rather than exporting a flat video.
 
-- `app/`: Next.js routes, metadata, fonts, and global styles.
-- `components/wrapped-experience.tsx`: the React story experience.
-- `components/ui/`: actual shadcn components installed from the registry with the Radix Nova preset.
-- `components.json`: shadcn configuration; run `bunx shadcn add <component>` to extend it.
-- `lib/wrapped-state.ts`: typed, independently tested story state transitions.
-- `lib/memories.ts`: the sample memory text.
-- `src/journey.js`: complete public relationship story, used by the full-story route.
-- `legacy/`: archived earlier Vite HTML, rendering code, and configuration; not included in the Next.js build.
-- `public/wrapped/credits.txt`: artwork sources.
+Fonts are fetched at build time and self-hosted by Next.js. Existing North Pole and heart-road illustrations, Christmas stickers, and the credited StarWars.com Anakin image are reused. See `public/wrapped/credits.txt`. No fabricated couple photos, additional music, or private interview content was added.
 
-The Anakin image is credited official StarWars.com imagery. The phone recreates the screensaver memory and is not Noemi’s original screenshot. All generated scenic artwork is illustrative. No user photos have been invented. No private chapter, residential addresses, or unreviewed music is included.
+## Validation and publishing
 
-## Validation
+Bun tests cover the complete 54-second timeline, pause/resume, frame overflow, navigation, replay, progress, suspension, asset presence, and existing story content. TypeScript and static export are checked separately.
 
-Bun tests check the story content and navigation, ordered heart reveals, duplicate-click protection, replay reset, and asset presence. TypeScript and the production static export are checked separately. Browser preview verification depends on the managed Sites preview service; prior attempts in this workspace were blocked by its relay.
+This redesign requires phone/desktop visual and interaction checks before replacing the current publication. See `design-qa.md` for the observed status; a passing build does not establish visual verification.

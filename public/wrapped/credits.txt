@@ -2,8 +2,12 @@ Christmas village and heart-road backgrounds: original generated artwork for thi
 Anakin Skywalker image: official StarWars.com Databank reference image. Lucasfilm Ltd.
 Source page: https://www.starwars.com/databank/anakin-skywalker
 Source image: https://lumiere-a.akamaihd.net/v1/images/anakin-team-ups-sw-hero-desktop_a847a5ac.jpeg?region=488%2C0%2C1560%2C879
-The phone is a creative recreation of the screensaver memory, not Noemi's original screenshot.
+The collectible card illustrates the screensaver memory; it is not Noemi's original screenshot.
 Sound: original synthesized interaction chimes. No recorded music is bundled.
 
 North Pole opening: generated adaptation of TJ’s supplied snowy reindeer/village reference.
 Christmas stickers: four regenerated die-cut illustrations based on TJ’s Christmas sticker reference; transparent atlas rendered as individual CSS cells.
+
+Wrapped design and animation references: Butter, https://github.com/Butter-Creatives/wrap-anything
+Year-ring shader mathematics, card layout/reveal rhythm, and counter easing adapted from its 2026 references. MIT license reproduced in BUTTER-LICENSE.txt.
+Fonts: Barlow Semi Condensed, Unbounded, and Geist, self-hosted by next/font in the static export.
