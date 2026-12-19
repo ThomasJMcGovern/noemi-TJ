@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19372c"><link rel="icon" href="/favicon.svg">
+<title>A little road to us · Noemi & TJ</title>
+<meta name="description" content="A Christmas walk through our story. Made with love, for Noemi.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<main class="scene" id="scene" aria-label="Explore our Christmas village">
+<img id="fallback-art" src="/art/noho-christmas-day.png" alt="A Christmas road with snow-covered shops and glowing windows" fetchpriority="high">
+<div id="world" aria-hidden="true"></div><canvas id="snow" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
+<div id="landmarks"><button id="memory-marker" class="memory-marker"><span aria-hidden="true">✧</span><span id="marker-title">Where our paths meet</span></button><div id="keepsakes"></div></div>
+</main>
+<header><a href="/" class="wordmark">noemi <i>&</i> tj<span>A LITTLE ROAD TO US</span></a><div class="header-buttons"><button id="motion" aria-pressed="false">Less motion</button><button id="open-map">Our village</button></div></header>
+<div class="street-label"><span id="street-label">The beginning · winter daylight</span><span id="keepsake-count">Memories waiting along the way</span></div>
+<footer><div class="chapter-caption"><p class="eyebrow" id="stop-date"></p><h1 id="stop-title"></h1><p class="caption" id="stop-subtitle"></p><button class="memory-link" id="read-memory">Open this memory</button></div><div class="visit"><div class="walk-buttons"><button id="back" aria-label="Walk to the previous stop">Back</button><button id="walk" class="cream-button">Start walking</button></div><label for="approach"><span id="route-label">The village entrance</span><span id="route-count">1 / 13</span></label><input id="approach" aria-label="Position along our Christmas journey" type="range" min="0" max="1200" value="0"><p>Scroll, swipe up, or use your arrow keys</p></div></footer>
+<p id="scene-status" role="status" class="scene-status" hidden></p><span id="announcement" class="sr-only" aria-live="polite"></span>
+<dialog id="story" aria-labelledby="story-title"><div class="story-shell"><aside><p class="eyebrow">OUR LITTLE ROAD</p><h2>A year<br><em>with you.</em></h2><nav id="chapter-nav" aria-label="Visit a story stop"></nav></aside><section class="reading"><button class="close" id="close-story" aria-label="Return to the village">×</button><p class="eyebrow" id="story-date"></p><h2 id="story-title"></h2><p class="subtitle" id="story-subtitle"></p><div id="story-main"></div><div id="discoveries"></div><div class="chapter-controls"><button id="previous">Previous stop</button><span id="chapter-count"></span><button id="next">Keep walking</button></div></section></div></dialog>
+<dialog id="map" aria-labelledby="map-title"><button class="close" id="close-map" aria-label="Close the village map">×</button><p class="eyebrow">DAYLIGHT TO STARLIGHT</p><h2 id="map-title">Our little village</h2><p class="map-caption">Take your time. Every stop is a piece of us.</p><nav id="route-map" aria-label="Choose a place to walk to"></nav><button id="restart">Walk from the beginning</button></dialog>
+<script type="module" src="/src/art-review.js"></script>
+</body>
+</html>
