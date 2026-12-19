@@ -1,58 +1,50 @@
-# Noemi & TJ — A little road to us
+# Noemi + TJ — Our year
 
-An interactive Christmas walk through 13 chapters of TJ and Noemi’s relationship. Both `/` and `/art-review/` open the same complete route.
+A relationship gift built with **Next.js 16 App Router, React 19, TypeScript, Bun, Tailwind CSS 4, and shadcn/ui (Radix)**.
 
-## Run
+## Development
 
-Node.js 20.19+ or 22.12+ is required.
+Use Bun 1.5.0 (pinned in `packageManager`).
 
 ```sh
-npm ci
-npm run dev -- --host 0.0.0.0
-npm test
-npm run build
+bun install --frozen-lockfile
+bun run dev
+bun test
+bun run typecheck
+bun run build
 ```
 
-## Explore
+The production build statically exports to `out/`. Deploy that directory to a static host. This project does not use `next start`; there is no application server or database to run.
 
-- Scroll or swipe up/down to move along the road.
-- **Start walking / Keep walking** travels to the next stop and pauses. **Pause here** stops movement. **Back** returns to the previous stop.
-- Arrow keys and Page Up/Down move between stops when a control is not focused. The route slider is keyboard accessible.
-- Click the landmark in the scenery, a keepsake beneath it, or **Open this memory** to read. Optional details include the guitar, Anakin screensaver, first texts, birthday memories, adventures, and little everyday moments.
-- **Our village** lets you revisit any of the 13 stops. Opened memories and position are saved on this browser, with a restart option on the map.
-- At the workshop, **Open your gift** reveals the Christmas letter.
-- **Less motion** disables camera travel and snow while preserving navigation and all content. It follows the system reduced-motion preference on first load.
-- Escape closes dialogs. Dialogs pause travel.
+## Routes
 
-## Rendering and content
+- `/` and `/wrapped/`: the redesigned three-chapter preview.
+- `/art-review/`: the complete written relationship story and optional memories.
 
-Vite and Three.js render four original illustrated photographic scenes, progressing from daylight through afternoon and twilight to night. An authored depth surface gives the foreground and distant architecture different apparent movement as the camera advances. Snow and subtle pointer parallax add depth. Streets dissolve at their joins. This is an image-based 2.5D journey, not a freely navigable 3D environment or a continuous filmed street. The generated scenery is a Christmas reimagining, not documentary photography.
+## Samples
 
-- `src/journey.js`: 13 public chapters and optional discoveries, based on TJ’s interview.
-- `src/walk-route.js`: route, landmarks, street transitions, and depth surface.
-- `src/street-renderer.js`: WebGL scenery and landmark projection.
-- `src/art-review.js`: travel controls, map, reader, local progress, and snow.
-- `public/art/`: four generated street scenes.
-- `src/main.js` and `src/style.css`: retained original procedural study, no longer used by the entry pages.
+1. **For you:** a Christmas opening and personal message, followed by the first memory.
+2. **The screensaver:** reveal Anakin on the phone and open the longer NoHo Diner memory.
+3. **Our first kiss:** light three hearts in order to reveal the January 24 memory, then replay.
 
-If WebGL is unavailable, the illustrated background, scene changes, route controls, and story reader remain available. No soundtrack autoplays. The supplied music link remains withheld until reviewed. Additional November and December memories can be added to the content manifest. Uncertain dates retain broad labels.
+Use the chapter tabs, Back, the main action, keyboard arrows outside controls, or horizontal swipe. Opened reveals are retained while revisiting chapters; Start over resets them. Sound effects are opt-in. Reduce motion is available in Story options and follows the system preference. shadcn Sheets provide focus trapping, Escape dismissal, accessible titles, and focus restoration for the longer memories.
 
-Private story material is excluded from all public assets and source. A protected private chapter is not enabled; it needs real server-side access control. No original message screenshots or residential addresses are bundled.
+The redesign uses one story frame, consistent navigation, restrained typography, and the existing Christmas/heart artwork. It removes the former floating stickers, grain overlays, decorative side columns, sparkle canvas, and animated gift box.
 
-## Verification
+## Structure
 
-The automated tests cover chapter completeness, uncertain dates, exclusion of unreviewed media, all forward/backward route stops, street transition boundaries, asset presence, and valid depth/landmark data. Production build passes. Fresh visual/browser QA is unverified because the managed preview relay is unavailable in the current workspace.
+- `app/`: Next.js routes, metadata, fonts, and global styles.
+- `components/wrapped-experience.tsx`: the React story experience.
+- `components/ui/`: actual shadcn components installed from the registry with the Radix Nova preset.
+- `components.json`: shadcn configuration; run `bunx shadcn add <component>` to extend it.
+- `lib/wrapped-state.ts`: typed, independently tested story state transitions.
+- `lib/memories.ts`: the sample memory text.
+- `src/journey.js`: complete public relationship story, used by the full-story route.
+- `legacy/`: archived earlier Vite HTML, rendering code, and configuration; not included in the Next.js build.
+- `public/wrapped/credits.txt`: artwork sources.
 
-## Wrapped samples
+The Anakin image is credited official StarWars.com imagery. The phone recreates the screensaver memory and is not Noemi’s original screenshot. All generated scenic artwork is illustrative. No user photos have been invented. No private chapter, residential addresses, or unreviewed music is included.
 
-`/wrapped/` is a new, separate three-chapter sample inspired by the Christmas fantasy and glittery Y2K references:
+## Validation
 
-1. **Opening:** unwrap a gold-ribbon gift against an original snowy candy-cane village, then enter the story.
-2. **Anakin reveal:** tap a holographic phone to reveal the Anakin screensaver, with an optional longer memory.
-3. **First kiss:** light three pink LED hearts in order, revealing the January 24 date and first-kiss story. Replay resets all discoveries.
-
-Chapter navigation supports the top progress segments, desktop chapter index, back button, horizontal swipe, and left/right keyboard arrows when a control is not focused. All reveals have regular button alternatives. Optional original sound effects start only after enabling sound. Decorative motion can be paused and respects reduced-motion preferences. No timed auto-advance interrupts reading. Memory dialogs support Escape and return focus to their trigger.
-
-The three samples have their own lightweight JavaScript/CSS entry and load none of the older Three.js scene code. Illustrations total approximately 753 KB in WebP. Artwork credit and the official Anakin source are in `public/wrapped/credits.txt`; the phone recreates the screensaver memory and is not the original screenshot. The private chapter is not included.
-
-Tests additionally check ordered reveals, duplicate-click handling, bounded chapter navigation, progress retention across revisits, complete replay reset, and bundled sample assets.
+Bun tests check the story content and navigation, ordered heart reveals, duplicate-click protection, replay reset, and asset presence. TypeScript and the production static export are checked separately. Browser preview verification depends on the managed Sites preview service; prior attempts in this workspace were blocked by its relay.

@@ -175,6 +175,7 @@ export const chapters = [
 ];
 
 export const chapterById = new Map(chapters.map(chapter => [chapter.id, chapter]));
+/** @param {Chapter} chapter @returns {Discovery[]} */
 export function publicDiscoveries(chapter) { return chapter.discoveries.filter(discovery => !discovery.requiresReview); }
 export const sceneArtwork = {
   'noho-diner': { src: '/art/noho-christmas-day.png', width: 1536, height: 1024, status: 'interactive', focalPoint: { x: .38, y: .58 } },

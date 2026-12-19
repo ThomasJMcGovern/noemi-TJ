@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { initialState, transition, chapterProgress } from '../src/wrapped-state.js';
+import { initialState, transition, chapterProgress } from '../lib/wrapped-state.ts';
 import { existsSync } from 'node:fs';
 test('the three samples reveal in order and preserve discoveries when revisiting',()=>{
- let s=initialState();assert.equal(chapterProgress(s,0),.12);
+ let s=initialState();assert.equal(chapterProgress(s,0),0);
  s=transition(s,{type:'UNWRAP'});s=transition(s,{type:'NAVIGATE',chapter:1});s=transition(s,{type:'REVEAL'});s=transition(s,{type:'NAVIGATE',chapter:2});
  for(let i=0;i<3;i++)s=transition(s,{type:'LIGHT',index:i});
  assert.equal(s.hearts,3);assert.equal(chapterProgress(s,2),1);
