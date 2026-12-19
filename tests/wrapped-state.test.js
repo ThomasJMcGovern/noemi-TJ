@@ -21,5 +21,5 @@ test('chapter navigation remains bounded and artwork is bundled locally',()=>{
  assert.equal(transition(initialState(),{type:'NAVIGATE',chapter:-1}).chapter,0);
  assert.equal(transition(initialState(),{type:'NAVIGATE',chapter:99}).chapter,2);
  assert.equal(transition(initialState(),{type:'NAVIGATE',chapter:NaN}).chapter,0);
- for(const f of ['christmas-village','heart-road','anakin'])assert.ok(existsSync(`public/wrapped/${f}.webp`));
+ for(const f of ['north-pole','christmas-stickers','heart-road','anakin'])assert.ok(existsSync(`public/wrapped/${f}.webp`));
 });

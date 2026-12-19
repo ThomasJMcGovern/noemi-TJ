@@ -159,10 +159,10 @@ button:disabled { cursor:default; }
 .scene-copy h1 { font-size:clamp(64px,7vw,104px); font-weight:600; line-height:.98; letter-spacing:-6px; margin:0 0 27px; }
 .scene-description { font-size:16px; line-height:1.7; max-width:320px; margin:0; }
 .opening-scene { background:#17201e; }
-.opening-art { position:absolute; top:0; right:0; bottom:0; width:66%; overflow:hidden; }
-.opening-art img { object-fit:cover; object-position:50% 46%; transition:transform 1.8s ease; }
-.opening-scene.is-open .opening-art img { transform:scale(1.065); }
-.opening-gradient { position:absolute; inset:0; background:linear-gradient(90deg,#16201e 1%,#16201efa 26%,#16201e7d 49%,#16201e00 75%); }
+.opening-art { position:absolute; top:0; right:0; bottom:0; width:auto; aspect-ratio:2/3; overflow:hidden; }
+.opening-art img { object-fit:cover; object-position:50% 50%; transition:transform 1.8s ease; }
+.opening-scene.is-open .opening-art img { transform:scale(1.025); }
+.opening-gradient { position:absolute; inset:0; background:linear-gradient(90deg,#16201e 1%,#16201e 42%,#16201eb0 56%,#16201e00 74%); }
 .opening-copy h1 span { color:#f3c0ce; }
 .opening-copy .eyebrow { color:#b9c9bf; }
 .opening-copy .scene-description { color:#d3dbd4; }
@@ -265,14 +265,17 @@ button:disabled { cursor:default; }
  .scene-copy { left:25px;right:25px;width:auto;top:auto;transform:none; }
  .scene-copy h1 { font-size:64px;letter-spacing:-4px;line-height:1; }
  .eyebrow { font-size:10px;letter-spacing:1.5px;margin-bottom:20px; }
- .opening-art { width:100%; }
- .opening-art img { object-position:50% 40%; }
- .opening-gradient { background:linear-gradient(0deg,#101d19fa 0%,#12231dcc 30%,#12231d22 70%); }
- .opening-copy { bottom:69px; }
- .opening-copy h1 { font-size:70px; }
- .opening-copy .scene-description { max-width:280px;font-size:16px;line-height:1.6; }
- .personal-signature { margin-top:22px;font-size:14px; }
- .scene-footnote { bottom:24px;left:25px;font-size:10px; }
+ .opening-art { width:100%; aspect-ratio:auto; }
+ .opening-art img { object-position:50% 50%; }
+ .opening-gradient { background:linear-gradient(180deg,#10232be8 0%,#10232b9c 22%,#10232b00 45%),linear-gradient(0deg,#10232b9c,transparent 15%); }
+ .opening-copy { top:24px; bottom:auto; }
+ .opening-copy .eyebrow { margin-bottom:12px; }
+ .opening-copy h1 br { display:none; }
+ .opening-copy h1 span::before { content:" "; }
+ .opening-copy h1 { font-size:38px; letter-spacing:-1.6px; margin-bottom:14px; }
+ .opening-copy .scene-description { max-width:285px;font-size:16px;line-height:1.5;color:#f0f3f4; }
+ .personal-signature { margin-top:12px;font-size:14px;color:#dbe6e7; }
+ .scene-footnote { bottom:24px;left:25px;font-size:12px;max-width:180px;color:#f2f6f7; }
  .anakin-copy { top:30px; }
  .anakin-copy h1 { font-size:44px;letter-spacing:-2.5px;margin-bottom:16px; }
  .anakin-copy .eyebrow { margin-bottom:13px; }
@@ -305,5 +308,23 @@ button:disabled { cursor:default; }
  .main-action { height:44px!important;font-size:13px!important;padding:0 17px!important; }
  .site-footer { padding:4px 0 18px; font-size:10px; }
 }
-@media(max-width:380px) { .experience{padding:0 10px}.scene-copy{left:21px;right:21px}.anakin-copy h1{font-size:41px}.anakin-copy .scene-description{font-size:13px}.chapter-tabs [role=tab]{font-size:11px;padding:0 5px}.kiss-copy h1{font-size:51px}.opening-copy h1{font-size:65px} }
+@media(max-width:380px) { .experience{padding:0 10px}.scene-copy{left:21px;right:21px}.anakin-copy h1{font-size:41px}.anakin-copy .scene-description{font-size:13px}.chapter-tabs [role=tab]{font-size:11px;padding:0 5px}.kiss-copy h1{font-size:51px}.opening-copy h1{font-size:34px} }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important; } }
+
+/* Stationery accents: a single atlas keeps the four transparent stickers lightweight. */
+.christmas-sticker { display:block; width:100px; height:100px; flex-shrink:0; background-image:url('/wrapped/christmas-stickers.webp'); background-size:200% 200%; background-repeat:no-repeat; pointer-events:none; user-select:none; }
+.sticker-stamp { background-position:0 0; }
+.sticker-candy-canes { background-position:100% 0; }
+.sticker-cocoa { background-position:0 100%; }
+.sticker-hearts { background-position:100% 100%; }
+.opening-stamp { position:absolute; top:24px; right:24px; width:100px; height:100px; transform:rotate(-9deg); z-index:2; }
+.phone-sticker { position:absolute; right:-33px; bottom:39px; width:86px; height:86px; transform:rotate(12deg); z-index:4; }
+.kiss-sticker { position:absolute; right:25px; bottom:20px; width:100px; height:100px; transform:rotate(9deg); z-index:2; }
+.memory-signoff { display:flex; align-items:center; justify-content:space-between; margin-top:28px; }
+.memory-signoff .signoff { margin:0; }
+.memory-signoff .christmas-sticker { width:82px; height:82px; transform:rotate(-8deg); }
+@media(max-width:700px) {
+ .opening-stamp { top:auto; left:auto; right:16px; bottom:19px; width:83px; height:83px; transform:rotate(8deg); }
+ .phone-sticker { right:auto; left:calc(50% + 48px); bottom:35px; width:77px; height:77px; }
+ .kiss-sticker { right:16px; bottom:14px; width:76px; height:76px; }
+}

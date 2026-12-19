@@ -23,13 +23,13 @@ The production build statically exports to `out/`. Deploy that directory to a st
 
 ## Samples
 
-1. **For you:** a Christmas opening and personal message, followed by the first memory.
+1. **For you:** a snowy North Pole opening and personal message, followed by the first memory.
 2. **The screensaver:** reveal Anakin on the phone and open the longer NoHo Diner memory.
 3. **Our first kiss:** light three hearts in order to reveal the January 24 memory, then replay.
 
 Use the chapter tabs, Back, the main action, keyboard arrows outside controls, or horizontal swipe. Opened reveals are retained while revisiting chapters; Start over resets them. Sound effects are opt-in. Reduce motion is available in Story options and follows the system preference. shadcn Sheets provide focus trapping, Escape dismissal, accessible titles, and focus restoration for the longer memories.
 
-The redesign uses one story frame, consistent navigation, restrained typography, and the existing Christmas/heart artwork. It removes the former floating stickers, grain overlays, decorative side columns, sparkle canvas, and animated gift box.
+The redesign uses one story frame, consistent navigation, restrained typography, and a North Pole scene adapted from the supplied reference. Four regenerated Christmas stickers appear as small stationery accents: a delivery stamp, candy canes, plaid hearts, and cocoa beside the memory sign-off. Decorative stickers do not receive clicks or screen-reader focus. Grain overlays, decorative side columns, sparkle canvas, and the animated gift box remain removed.
 
 ## Structure
 
